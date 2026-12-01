@@ -1,0 +1,414 @@
+@use '@/styles/variables' as *;
+
+.diary-read-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: $bg;
+  overflow: hidden;
+
+  &__top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__round-button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-primary;
+
+    &--more {
+      color: $text-secondary;
+    }
+  }
+
+  &__top-title {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0 $pad-screen 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__stamp-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    padding: 20px 20px 16px;
+    background: linear-gradient(150deg, $sky-100 0%, $pink-100 100%);
+    border-radius: $radius-lg;
+    flex-shrink: 0;
+
+    .stamp-photo {
+      filter: drop-shadow(0 7px 18px #b98ba045);
+    }
+  }
+
+  &__chips {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  &__chip {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 6px 10px;
+    background: #ffffffcc;
+    border-radius: 14px;
+
+    span {
+      font-size: 10px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  &__chip-icon--pink {
+    color: $pink-600;
+  }
+
+  &__chip-icon--yellow {
+    color: $yellow-600;
+  }
+
+  &__chip-icon--sky {
+    color: $sky-600;
+  }
+
+  &__title-block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    width: 100%;
+    font-family: $font-display;
+    font-size: 23px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  // 공책에 손으로 적은 것처럼 줄이 그어진 종이
+  &__body-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    // 한 줄(28px)을 비워 문단을 나눈다
+    gap: 28px;
+    padding: 0 2px 28px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      #f1e0e7 27px,
+      #f1e0e7 28px
+    );
+    flex-shrink: 0;
+  }
+
+  &__paragraph {
+    width: 100%;
+    // 줄 간격을 종이의 줄 간격과 정확히 맞춘다
+    font-size: 14px;
+    line-height: 28px;
+    letter-spacing: 0.1px;
+    color: $text-primary;
+  }
+
+  
+  
+  
+  &__stamp-button {
+    padding: 0;
+  }
+
+  &__stamp {
+    max-width: 168px;
+    max-height: 206px;
+    object-fit: contain;
+  }
+
+  &__extra-img {
+    width: 58px;
+    max-height: 70px;
+    object-fit: contain;
+  }
+
+  &__stamp-missing {
+    width: 168px;
+    height: 206px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border: 1.5px dashed $border;
+    border-radius: $radius-sm;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__extras {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  &__extra {
+    padding: 0;
+  }
+
+  &__tags {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__tag {
+    padding: 6px 10px;
+    background: $pink-100;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+
+  &__missing {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: $text-secondary;
+
+    button {
+      padding: 10px 18px;
+      background: $pink-600;
+      border-radius: 20px;
+      font-family: $font-body;
+      font-size: 13px;
+      font-weight: 700;
+      color: $surface;
+    }
+  }
+
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: #e5484d;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-confirm {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e5484d;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+
+  &__dialog-cancel {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+}
+
+// ⋯ 메뉴 바텀시트
+.diary-menu {
+  &__panel {
+    gap: 18px;
+    padding-bottom: 40px;
+  }
+
+  &__list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 14px;
+    background: $surface-soft;
+    border-radius: $radius-md;
+  }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border-radius: 12px;
+    flex-shrink: 0;
+
+    &--pink {
+      color: $pink-600;
+    }
+
+    &--danger {
+      color: #e5484d;
+    }
+  }
+
+  &__label {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__item--danger &__label {
+    color: #e5484d;
+  }
+
+  // 24시간이 지나 고칠 수 없는 항목
+  &__item--locked {
+    opacity: 0.5;
+  }
+
+  &__lock {
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__notice {
+    width: 100%;
+    padding: 12px 14px;
+    background: $pink-100;
+    border-radius: $radius-md;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    color: $pink-600;
+    animation: diary-menu-notice-in 0.24s ease both;
+  }
+}
+
+@keyframes diary-menu-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

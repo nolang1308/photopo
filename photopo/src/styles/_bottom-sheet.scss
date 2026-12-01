@@ -1,0 +1,110 @@
+@use 'variables' as *;
+
+// 아래에서 올라오는 공용 바텀시트
+.bottom-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+
+  &__dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a427d;
+    animation: bottom-sheet-dim-in 0.3s ease both;
+  }
+
+  &__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px $pad-screen 18px;
+    background: $surface;
+    border-radius: 32px 32px 0 0;
+    box-shadow: 0 -8px 34px #4b3a4230;
+    transition: transform 0.25s cubic-bezier(0.32, 0.72, 0.28, 1);
+
+    // 등장 애니메이션은 끝나면 클래스가 제거되어 드래그와 충돌하지 않는다
+    &--entering {
+      animation: bottom-sheet-in 0.34s cubic-bezier(0.32, 0.72, 0.28, 1) both;
+    }
+  }
+
+  &--closing &__dim {
+    animation: bottom-sheet-dim-out 0.28s ease both;
+  }
+
+  &--closing &__panel {
+    animation: none;
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.9, 0.4);
+  }
+
+  // 끌어서 닫기 제스처를 받는 영역 (목록 스크롤과 충돌하지 않는다)
+  &__handle {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    touch-action: none;
+  }
+
+  &__grabber-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 2px 0 4px;
+  }
+
+  &__grabber {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: $border;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 21px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-muted;
+  }
+}
+
+@keyframes bottom-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bottom-sheet-dim-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bottom-sheet-dim-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

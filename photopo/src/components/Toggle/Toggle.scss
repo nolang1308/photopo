@@ -1,0 +1,26 @@
+@use '@/styles/variables' as *;
+
+.toggle {
+  width: 46px;
+  height: 27px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 3px;
+  background: $border;
+  border-radius: 14px;
+  flex-shrink: 0;
+
+  &--on {
+    justify-content: flex-end;
+    background: $pink-400;
+  }
+
+  &__knob {
+    width: 21px;
+    height: 21px;
+    background: $surface;
+    border-radius: 11px;
+    box-shadow: 0 1px 3px #00000024;
+  }
+}

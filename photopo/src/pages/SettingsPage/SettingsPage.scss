@@ -1,0 +1,402 @@
+@use '@/styles/variables' as *;
+
+.settings-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-md;
+  background: $bg;
+  overflow: hidden;
+
+  &__top-bar {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__back {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-primary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 0 $pad-screen 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  &__group-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: $text-secondary;
+  }
+
+  &__card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__row {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 14px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  &__icon-chip {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+
+    &--pink {
+      background: $pink-100;
+      color: $pink-600;
+    }
+
+    &--sky {
+      background: $sky-100;
+      color: $sky-600;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+      color: $yellow-600;
+    }
+  }
+
+  &__row-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__row-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__chevron {
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__divider-wrap {
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  &__divider {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: $border;
+  }
+
+  &__logout {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border: 1.5px solid $pink-200;
+    border-radius: $radius-md;
+    color: $pink-600;
+    flex-shrink: 0;
+
+    span {
+      font-family: $font-body;
+      font-size: 14px;
+      font-weight: 700;
+      color: $pink-600;
+    }
+  }
+
+  &__footer {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__help {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__footer-dot {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  &__version {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  &__notice {
+    width: 100%;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+
+  &__legal {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+
+    button {
+      font-family: $font-body;
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-secondary;
+      text-decoration: underline;
+    }
+  }
+
+  &__group-help {
+    width: 100%;
+    padding: 0 4px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: $text-muted;
+  }
+
+  &__file {
+    display: none;
+  }
+
+  &__row:disabled {
+    opacity: 0.5;
+  }
+
+  // 백업 되살리기 확인
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: $pink-600;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-primary,
+  &__dialog-danger,
+  &__dialog-cancel {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+
+  &__dialog-primary {
+    background: $pink-600;
+    color: $surface;
+  }
+
+  &__dialog-danger {
+    background: $surface-soft;
+    color: #e5484d;
+
+    span {
+      color: #e5484d;
+    }
+  }
+
+  &__dialog-cancel {
+    background: $surface-soft;
+    color: $text-secondary;
+  }
+}
+
+// 비밀번호 변경 바텀시트
+.password-sheet {
+  &__panel {
+    gap: 14px;
+    padding-bottom: 34px;
+  }
+
+  &__title {
+    width: 100%;
+    font-family: $font-display;
+    font-size: 19px;
+    font-weight: normal;
+    text-align: center;
+    color: $text-primary;
+  }
+
+  &__field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+
+  &__input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    outline: none;
+    font-family: $font-body;
+    font-size: 14px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__error {
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #e5484d;
+  }
+
+  &__submit {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 15px;
+    font-weight: 700;
+    color: $surface;
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+}

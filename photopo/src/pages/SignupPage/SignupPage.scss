@@ -1,0 +1,354 @@
+@use '@/styles/variables' as *;
+
+.signup-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+
+    &--yellow {
+      right: -100px;
+      top: -60px;
+      width: 230px;
+      height: 230px;
+      background: $yellow-100;
+    }
+
+    &--pink {
+      left: -120px;
+      top: 620px;
+      width: 250px;
+      height: 250px;
+      background: $pink-100;
+    }
+  }
+
+  // 진행바가 있는 상단 줄
+  &__top {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__back {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-primary;
+    flex-shrink: 0;
+  }
+
+  &__progress {
+    flex: 1;
+    height: 6px;
+    background: $pink-100;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    display: block;
+    height: 100%;
+    background: $pink-600;
+    border-radius: 3px;
+    transition: width 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  &__progress-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 26px $pad-screen 16px;
+    overflow-y: auto;
+  }
+
+  // 한 번에 한 가지만 묻는 단계
+  &__step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    &--next {
+      animation: signup-step-next 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+
+    &--back {
+      animation: signup-step-back 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+  }
+
+  &__match {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3f8b57;
+  }
+
+  &__footer {
+    // 배경 장식 원보다 위에 놓이도록 한다
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 $pad-screen calc(env(safe-area-inset-bottom, 0px) + 20px);
+    flex-shrink: 0;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title {
+    width: 100%;
+    font-family: $font-display;
+    font-size: 25px;
+    font-weight: normal;
+    line-height: 1.35;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    width: 100%;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-sm;
+  }
+
+  &__toggle-password {
+    display: flex;
+    color: $text-muted;
+  }
+
+  &__password-hint {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 2px 2px 0;
+    color: $text-muted;
+
+    span {
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+  }
+
+  &__agreements {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+  }
+
+  &__agreement-row {
+    width: 100%;
+    height: 38px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+  }
+
+  &__check {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 11px;
+    color: $text-muted;
+    flex-shrink: 0;
+
+    &--on {
+      background: $pink-600;
+      border-color: $pink-600;
+      color: $surface;
+    }
+  }
+
+  &__agreement-label {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+
+    &--all {
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  &__agreement-view {
+    display: flex;
+    color: $text-muted;
+  }
+
+  &__agreement-divider {
+    width: 100%;
+    height: 1.5px;
+    background: $border;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__login-row {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__login-guide {
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__login-link {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+
+  &__password-hint--warn {
+    color: #e5484d;
+
+    span {
+      color: #e5484d;
+    }
+  }
+
+  &__error {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #e5484d;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}
+
+// 약관 전문 바텀시트
+.terms-sheet {
+  &__panel {
+    gap: 16px;
+    padding-bottom: 34px;
+  }
+
+  &__title {
+    width: 100%;
+    font-family: $font-display;
+    font-size: 19px;
+    font-weight: normal;
+    text-align: center;
+    color: $text-primary;
+  }
+
+  &__body {
+    width: 100%;
+    max-height: 46dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: pre-line;
+    font-size: 13px;
+    line-height: 1.8;
+    color: $text-secondary;
+  }
+
+  &__agree {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+}
+
+@keyframes signup-step-next {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes signup-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

@@ -1,0 +1,584 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.camera-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #2b2228;
+  overflow: hidden;
+  padding-bottom: 20px;
+
+  // 네이티브 카메라 프리뷰가 웹뷰 뒤에 보이도록 투명 처리
+  &--native {
+    background: transparent;
+  }
+
+  // 제목과 장수가 항상 화면 한가운데 오도록 좌우 폭을 같게 나눈다
+  &__top-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 52px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 20px;
+    flex-shrink: 0;
+  }
+
+  &__round-button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include liquid-glass;
+    border-radius: 18px;
+    color: #ffffff;
+
+    &--flash-on {
+      color: $yellow-400;
+    }
+  }
+
+  &__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+
+  &__title {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  // 이번 촬영에서 몇 장 찍었는지
+  &__count {
+    display: flex;
+    align-items: center;
+    padding: 4px 11px;
+    @include liquid-glass(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.4));
+    border-radius: 12px;
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    animation: camera-count-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &__top-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    &--end {
+      justify-content: flex-end;
+    }
+  }
+
+  &__view {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1;
+    min-height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 12px;
+  }
+
+  // 프리뷰가 화면 전체를 채우고, 그 위에 UI가 떠 있다
+  &__preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &--mirrored {
+      transform: scaleX(-1);
+    }
+  }
+
+  &__dim {
+    position: absolute;
+    inset: 0;
+    background: #00000030;
+  }
+
+  // 카메라가 켜지는 동안 보여주는 부팅 오버레이 (우표 모양 페이지의 미리보기 그라데이션)
+  &__boot {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(150deg, $sky-100 0%, $pink-100 100%);
+    transition:
+      opacity 0.5s ease,
+      visibility 0s 0.5s;
+
+    &--hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__boot-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffffa3;
+    border: 1px solid #ffffff;
+    border-radius: 36px;
+    color: $pink-600;
+    animation: camera-boot-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__boot-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-secondary;
+    animation: camera-boot-fade 1.4s ease-in-out infinite;
+  }
+
+  @keyframes camera-boot-pulse {
+    0%,
+    100% {
+      transform: scale(0.94);
+      box-shadow: 0 0 0 0 #f4749b3d;
+    }
+
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 14px #f4749b00;
+    }
+  }
+
+  @keyframes camera-boot-fade {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  // 상하단 UI 가독성을 위한 은은한 그라디언트
+  &__scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+
+    &--top {
+      top: 0;
+      height: 150px;
+      background: linear-gradient(to bottom, #00000059, transparent);
+    }
+
+    &--bottom {
+      bottom: 0;
+      height: 260px;
+      background: linear-gradient(to top, #00000073, transparent);
+    }
+  }
+
+  &__guide {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__perforation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 14px;
+    @include liquid-glass(rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.2));
+    border-radius: 16px;
+    color: #ffffff;
+    white-space: nowrap;
+
+    span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+  }
+
+  &__controls {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 20px 0;
+    flex-shrink: 0;
+  }
+
+  &__chips {
+    width: 100%;
+    display: flex;
+    gap: 7px;
+  }
+
+  &__chip {
+    flex: 1;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include liquid-glass(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.24));
+    border-radius: 17px;
+    font-family: $font-body;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffffc9;
+
+    &--active {
+      @include liquid-glass(rgba(255, 169, 196, 0.78), rgba(255, 255, 255, 0.65));
+      color: #ffffff;
+    }
+  }
+
+  &__tooth-row {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__tooth-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffffb8;
+    flex-shrink: 0;
+  }
+
+  &__segmented {
+    flex: 1;
+    height: 36px;
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    @include liquid-glass(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.24));
+    border-radius: 18px;
+  }
+
+  &__segment {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffffc9;
+
+    &--active {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 0 #ffffff;
+      color: $text-primary;
+    }
+  }
+
+  // 셔터가 항상 화면 한가운데 오도록 좌우 폭을 같게 나눈다
+  &__shutter-row {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 116px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 28px;
+    flex-shrink: 0;
+  }
+
+  &__shutter-row > *:first-child {
+    justify-self: start;
+  }
+
+  &__shutter-row > *:last-child {
+    justify-self: end;
+  }
+
+  // 찍은 우표가 쏙 들어가 쌓이는 자리
+  &__stack {
+    position: relative;
+    width: 56px;
+    height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border-radius: 14px;
+    transition: transform 0.24s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    &:disabled {
+      opacity: 0.75;
+    }
+
+    &--filled {
+      @include liquid-glass(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.34));
+    }
+  }
+
+  &__stack-count {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5px;
+    background: $pink-600;
+    border: 1.5px solid #ffffff;
+    border-radius: 10px;
+    font-family: $font-body;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  // 이번 촬영을 마치고 다음 화면으로
+  &__next {
+    height: 44px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0 15px;
+    @include liquid-glass(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.4));
+    border-radius: 22px;
+    color: #ffffff;
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.28s ease,
+      transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    span {
+      font-family: $font-body;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    &--on {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+
+  &__recent-img {
+    max-width: 44px;
+    max-height: 54px;
+    object-fit: contain;
+  }
+
+  &__recent-svg {
+    display: block;
+  }
+
+  &__shutter {
+    width: 74px;
+    height: 74px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include liquid-glass(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.85));
+    border-width: 2.5px;
+    border-radius: 37px;
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  // 탭바 카메라 FAB와 같은 파스텔 그라데이션 유리
+  &__shutter-inner {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(137deg, #ffd3e0c2 0%, #cbeaf8c2 50%, #ffedbec2 100%);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid #ffffffcc;
+    border-radius: 29px;
+    box-shadow: inset 0 1px 0 #ffffffb8;
+  }
+
+
+  // 찰칵 — 화면이 한 번 번쩍인다
+  &__flash {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #ffffff;
+    pointer-events: none;
+    animation: camera-flash 0.26s ease-out both;
+  }
+
+
+  // 찍어둔 우표를 두고 나갈 때 확인
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #1c1216a8;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #00000047;
+    animation: camera-dialog-in 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: #e5484d;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-keep {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+
+  &__dialog-leave {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #e5484d;
+  }
+}
+
+@keyframes camera-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes camera-count-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes camera-flash {
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}

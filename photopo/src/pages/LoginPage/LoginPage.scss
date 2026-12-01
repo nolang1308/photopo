@@ -1,0 +1,198 @@
+@use '@/styles/variables' as *;
+
+.login-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+
+    &--pink {
+      right: -120px;
+      top: -90px;
+      width: 260px;
+      height: 260px;
+      background: $pink-100;
+    }
+
+    &--sky {
+      left: -110px;
+      top: 600px;
+      width: 250px;
+      height: 250px;
+      background: $sky-100;
+    }
+  }
+
+  &__body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 18px $pad-screen 34px;
+    overflow-y: auto;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 26px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-sm;
+  }
+
+  &__toggle-password {
+    display: flex;
+    color: $text-muted;
+  }
+
+  &__forgot-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding: 2px 2px 0 0;
+  }
+
+  &__forgot {
+    font-family: $font-body;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $pink-600;
+  }
+
+  &__divider {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__divider-line {
+    flex: 1;
+    height: 1.5px;
+    background: $border;
+  }
+
+  &__divider-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__social {
+    width: 100%;
+    display: flex;
+    gap: $gap-sm;
+  }
+
+  &__social-button {
+    flex: 1;
+    height: 54px;
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 700;
+
+    &--kakao {
+      background: $yellow-200;
+      color: $yellow-600;
+    }
+
+    &--apple {
+      background: $surface;
+      color: $text-primary;
+    }
+
+    &--google {
+      background: $sky-100;
+      color: $sky-600;
+    }
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__signup-row {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__signup-guide {
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__signup-link {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+
+  // 오류 · 안내 문구
+  &__message {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    &--error {
+      color: #e5484d;
+    }
+
+    &--ok {
+      color: #3f8b57;
+    }
+  }
+
+  &__forgot--strong {
+    font-weight: 700;
+    color: $pink-600;
+  }
+}

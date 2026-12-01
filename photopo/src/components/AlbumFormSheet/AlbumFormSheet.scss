@@ -1,0 +1,117 @@
+@use '@/styles/variables' as *;
+
+.album-form {
+  &__panel {
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  &__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: $text-secondary;
+  }
+
+  &__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    outline: none;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+      font-weight: 500;
+    }
+
+    &:focus {
+      border-color: $pink-400;
+      background: $surface;
+    }
+  }
+
+  // 분류가 많으면 옆으로 밀어 본다 (시트 좌우 끝까지 이어지도록)
+  &__chips {
+    width: calc(100% + #{$pad-screen * 2});
+    margin: 0 (-$pad-screen);
+    display: flex;
+    gap: 8px;
+    padding: 2px $pad-screen;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  &__chip {
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 20px;
+    font-family: $font-body;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: $text-secondary;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &--on {
+      background: $pink-100;
+      border-color: $pink-400;
+      color: $pink-600;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 15px;
+    font-weight: 700;
+    color: $surface;
+    transition: opacity 0.2s ease;
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+
+
+
+
+
+
+}

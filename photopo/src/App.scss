@@ -1,0 +1,177 @@
+@use '@/styles/variables' as *;
+
+// 탭 전환 시 페이지가 탭 이동 방향으로 밀려가는 슬라이드 전환
+
+.page-viewport {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.page-slide {
+  position: absolute;
+  inset: 0;
+  // 전환 중에 뒤가 비쳐 하얗게 번쩍이지 않도록 배경을 깔아 둔다
+  background: $bg;
+  // 전환 동안 레이어를 GPU에 올려 두어 프레임이 끊기지 않게 한다
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+
+  // 오른쪽 탭으로 이동: 새 페이지는 오른쪽에서 들어오고, 이전 페이지는 왼쪽으로 나간다
+  &--in-right {
+    animation: page-in-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &--out-right {
+    animation: page-out-right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  // 왼쪽 탭으로 이동: 반대 방향
+  &--in-left {
+    animation: page-in-left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &--out-left {
+    animation: page-out-left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+}
+
+@keyframes page-in-right {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes page-out-right {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes page-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes page-out-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+// 화면 전체가 흐려졌다가 다시 맑아지며 페이지가 바뀌는 전환
+.page-blur {
+  position: absolute;
+  inset: 0;
+  background: $bg;
+  will-change: filter, opacity;
+  backface-visibility: hidden;
+
+  // 나가는 화면: 서서히 흐려지며 사라진다
+  &--out {
+    animation: page-blur-out 0.34s cubic-bezier(0.4, 0, 0.6, 1) both;
+  }
+
+  // 들어오는 화면: 흐린 상태로 나타나 천천히 맑아진다
+  &--in {
+    animation: page-blur-in 0.46s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.14s both;
+  }
+}
+
+@keyframes page-blur-out {
+  from {
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  to {
+    filter: blur(8px);
+    transform: scale(1.01);
+  }
+}
+
+@keyframes page-blur-in {
+  from {
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(1.01);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 아래에서 올라왔다가 아래로 내려가는 화면 (우표 고르기 등)
+.page-sheet {
+  position: absolute;
+  inset: 0;
+  background: $bg;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+
+  // 뒤에 그대로 머무는 화면
+  &--under {
+    z-index: 1;
+  }
+
+  &--in {
+    z-index: 2;
+    animation: page-sheet-in 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &--out {
+    z-index: 2;
+    animation: page-sheet-out 0.36s cubic-bezier(0.4, 0, 0.9, 0.5) both;
+  }
+}
+
+@keyframes page-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+// 카메라 화면에서는 네이티브 프리뷰가 비쳐야 하므로 배경을 두지 않는다
+html.camera-native-active {
+  .page-slide,
+  .page-blur,
+  .page-sheet {
+    background: transparent;
+  }
+}

@@ -1,0 +1,500 @@
+@use '@/styles/variables' as *;
+
+.stamp-preview-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+
+    &--pink {
+      left: -80px;
+      top: 60px;
+      width: 240px;
+      height: 240px;
+      background: $pink-100;
+    }
+
+    &--sky {
+      right: -80px;
+      top: 420px;
+      width: 220px;
+      height: 220px;
+      background: $sky-100;
+    }
+
+    &--yellow {
+      left: -40px;
+      top: 600px;
+      width: 180px;
+      height: 180px;
+      background: $yellow-100;
+    }
+  }
+
+  &__top-bar {
+    position: relative;
+    width: 100%;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__close {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 21px;
+    color: $text-primary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__top-spacer {
+    width: 42px;
+    height: 42px;
+  }
+
+  &__body {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-md;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 20px 0;
+  }
+
+  &__stamp {
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  // 보기 방식을 바꿀 때 우표 영역만 흐려졌다 맑아진다
+  &__stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: preview-stage-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  // 좌우로 넘겨보는 캐러셀
+  &__track {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 0 10px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  // 우표 오른쪽 아래에 살짝 겹치는 삭제 버튼
+  &__card-delete {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid #e5484d2e;
+    border-radius: 19px;
+    color: #e5484d;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__shape-label {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__time {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__memo {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 15px 16px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    color: $pink-400;
+  }
+
+  &__memo-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__actions {
+    position: relative;
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 16px 20px 34px;
+    flex-shrink: 0;
+  }
+
+  &__retake {
+    width: 132px;
+    height: 56px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-lg;
+    color: $text-secondary;
+    flex-shrink: 0;
+
+    span {
+      font-family: $font-body;
+      font-size: 15px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  &__keep {
+    flex: 1;
+    height: 56px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-lg;
+    box-shadow: 0 8px 20px #e7b9cb7a;
+    color: $text-primary;
+
+    span {
+      font-family: $font-body;
+      font-size: 16px;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+
+
+  &__dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    background: $pink-200;
+    border-radius: 3px;
+    transition:
+      width 0.24s ease,
+      background 0.24s ease;
+
+    &--on {
+      width: 18px;
+      background: $pink-600;
+    }
+  }
+
+
+  // 하나씩 보기 · 여러 개로 보기
+  &__view-toggle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-self: center;
+    padding: 4px;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: 20px;
+  }
+
+  // 선택한 쪽으로 스르륵 미끄러지는 물방울
+  &__view-thumb {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    bottom: 4px;
+    width: calc(50% - 4px);
+    background: $surface;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #b98ba024;
+    transition: transform 0.36s cubic-bezier(0.32, 0.72, 0.28, 1);
+  }
+
+  &__view-button {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: 16px;
+    color: $text-secondary;
+    white-space: nowrap;
+    transition: color 0.28s ease;
+
+    span {
+      font-family: $font-body;
+      font-size: 12px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    &--on {
+      color: $pink-600;
+    }
+  }
+
+  // 여러 개로 보기
+  &__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 4px 0;
+  }
+
+  &__cell {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3.5px solid transparent;
+    transition:
+      background 0.22s ease,
+      border-color 0.22s ease;
+
+    // 지금 메모를 적고 있는 우표
+    &--on {
+      background: $pink-100;
+      border-color: $pink-400;
+    }
+  }
+
+  &__cell-button {
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 14px #b98ba038);
+    }
+  }
+
+  &__cell-remove {
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $text-primary;
+    border: 1.5px solid $surface;
+    border-radius: 11px;
+    color: $surface;
+  }
+
+  // 나가기 · 다시 찍기 확인
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+    animation: preview-dialog-in 0.26s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: $pink-600;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-primary,
+  &__dialog-danger,
+  &__dialog-cancel {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  &__dialog-primary {
+    background: $pink-600;
+    color: $surface;
+  }
+
+  &__dialog-danger {
+    background: $surface-soft;
+    color: #e5484d;
+  }
+
+  &__dialog-cancel {
+    background: $surface-soft;
+    color: $text-secondary;
+  }
+}
+
+@keyframes preview-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preview-stage-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: scale(1.02);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}

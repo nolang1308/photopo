@@ -1,0 +1,121 @@
+@use '@/styles/variables' as *;
+
+.tab-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 358px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 31px;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0.28, 1);
+
+  // 카메라 촬영 화면: 화면 아래로 스르륵 내려가 사라진다
+  &--hidden {
+    transform: translate(-50%, calc(100% + 52px));
+    pointer-events: none;
+  }
+
+  // blob 모양대로 뒤 배경을 흐리는 레이어
+  &__blob-blur {
+    position: absolute;
+    left: 0;
+    top: -12px;
+    width: 358px;
+    height: 74px;
+    clip-path: path(
+      'M31 12l117.02 0a9 9 0 0 0 6.06-2.35 37 37 0 0 1 49.84 0 9 9 0 0 0 6.06 2.35l117.02 0a31 31 0 0 1 31 31 31 31 0 0 1-31 31l-296 0a31 31 0 0 1-31-31 31 31 0 0 1 31-31z'
+    );
+    backdrop-filter: blur(22px) saturate(1.7);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    pointer-events: none;
+  }
+
+  // 가운데가 카메라 FAB 자리만큼 파인 흰 blob 배경
+  &__blob {
+    position: absolute;
+    left: 0;
+    top: -12px;
+    // 볼록부 최고점이 viewBox 상단에 닿아 있어 스트로크가 잘리지 않도록
+    overflow: visible;
+    filter: drop-shadow(0 10px 26px #e7b9cb5c);
+    pointer-events: none;
+  }
+
+  // 활성 탭 뒤에서 물방울처럼 미끄러지는 배경
+  &__indicator {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: calc((100% - 12px) / 5);
+    height: calc(100% - 12px);
+    background: #ffa9c43d;
+    box-shadow: inset 0 0 0 1px #ffffff66;
+    border-radius: 25px;
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.45, 1);
+    will-change: transform;
+  }
+
+  &__tab {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    text-decoration: none;
+    color: $text-secondary;
+    transition: color 0.25s ease;
+
+    &--active {
+      color: $pink-600;
+    }
+
+    // 뒤 콘텐츠가 어두울 때: 흰색으로 전환 (활성 탭은 핑크 유지)
+    &--on-dark:not(#{&}--active) {
+      color: #ffffff;
+    }
+  }
+
+  // 카메라 FAB가 앉는 빈 슬롯
+  &__slot {
+    flex: 1;
+    height: 100%;
+  }
+
+  &__label {
+    font-family: $font-body;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  // 중앙 카메라 FAB
+  &__fab {
+    position: absolute;
+    left: 151px;
+    top: -3px;
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(137deg, #ffd3e0c2 0%, #cbeaf8c2 50%, #ffedbec2 100%);
+    backdrop-filter: blur(14px) saturate(1.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid #ffffffcc;
+    border-radius: 32px;
+    box-shadow:
+      inset 0 1px 0 #ffffffb8,
+      0 6px 16px #e7b9cb66;
+    color: #454545;
+  }
+}

@@ -1,0 +1,169 @@
+@use '@/styles/variables' as *;
+
+.account-info-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: $gap-md;
+  background: $bg;
+  overflow: hidden;
+
+  &__top-bar {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__back {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-primary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px $pad-screen 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__hero {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0 4px;
+  }
+
+  &__avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 42px;
+    border: 2px solid $border;
+    object-fit: cover;
+    margin-bottom: 6px;
+
+    &--empty {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: $pink-100;
+      color: $pink-600;
+      font-family: $font-display;
+      font-size: 32px;
+    }
+  }
+
+  &__hero-name {
+    font-family: $font-display;
+    font-size: 21px;
+    color: $text-primary;
+  }
+
+  &__hero-handle {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__row {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 14px;
+  }
+
+  &__icon-chip {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+
+    &--pink {
+      background: $pink-100;
+      color: $pink-600;
+    }
+
+    &--sky {
+      background: $sky-100;
+      color: $sky-600;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+      color: $yellow-600;
+    }
+  }
+
+  &__row-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__row-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__divider-wrap {
+    width: 100%;
+    padding: 0 14px;
+  }
+
+  &__divider {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: $border;
+  }
+
+  &__hint {
+    width: 100%;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $text-muted;
+  }
+}

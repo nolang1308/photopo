@@ -1,0 +1,368 @@
+@use '@/styles/variables' as *;
+
+.album-list-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 4px $pad-screen 100px;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__title-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.3;
+    color: $text-primary;
+  }
+
+  &__sub {
+    font-size: 13px;
+    line-height: 1.4;
+    color: $text-secondary;
+  }
+
+  // 헤더 우측: 새 앨범 만들기
+  &__add {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: 21px;
+    box-shadow: 0 6px 16px #f4749b3d;
+    color: $surface;
+    flex-shrink: 0;
+  }
+
+  // 분류 관리 열기
+  &__more {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 21px;
+    color: $text-secondary;
+    flex-shrink: 0;
+  }
+
+  &__search {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 21px;
+    color: $pink-600;
+    flex-shrink: 0;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease;
+
+    &--on {
+      background: $pink-100;
+      border-color: $pink-200;
+    }
+  }
+
+  // 검색창이 스르륵 펼쳐지고 접힌다
+  &__collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    // 닫혀 있을 때는 위아래 간격(18px)까지 함께 없앤다
+    margin-bottom: -18px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      margin-bottom 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity 0.24s ease,
+      transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    &--open {
+      grid-template-rows: 1fr;
+      margin-bottom: 0;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &__collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__search-field {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 14px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    color: $text-muted;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13.5px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+
+  // 분류가 많으면 옆으로 밀어 본다 (화면 끝까지 이어지도록)
+  &__chips {
+    width: calc(100% + #{$pad-screen * 2});
+    margin: 0 (-$pad-screen);
+    display: flex;
+    gap: 8px;
+    padding: 2px $pad-screen;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  &__chip {
+    height: 34px;
+    padding: 0 15px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 17px;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-secondary;
+
+    &--active {
+      background: $pink-600;
+      border-color: $pink-600;
+      color: #ffffff;
+    }
+  }
+
+  &__featured {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    background: $pink-100;
+    border-radius: $radius-lg;
+
+    &--sky {
+      background: $sky-100;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+    }
+  }
+
+  // 앨범에 담긴 실제 우표를 그대로 보여준다
+  &__cover {
+    width: 100%;
+    max-width: 100px;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 14px #b98ba038);
+
+    &--featured {
+      max-width: 232px;
+      max-height: 176px;
+    }
+  }
+
+  &__featured-empty {
+    height: 176px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__album-empty {
+    width: 100%;
+    max-width: 100px;
+    height: 120px;
+    background: #ffffff8a;
+    border-radius: $radius-sm;
+  }
+
+
+  &__empty {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: $text-muted;
+  }
+
+  &__featured-info {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  &__featured-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+
+  &__featured-name {
+    font-family: $font-display;
+    font-size: 18px;
+    color: $text-primary;
+  }
+
+  &__featured-meta {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__featured-open {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border-radius: 19px;
+    color: $pink-600;
+    flex-shrink: 0;
+  }
+
+  &__all {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__grid-label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  &__grid-title {
+    flex: 1;
+    font-family: $font-display;
+    font-size: 15px;
+    color: $text-primary;
+  }
+
+  &__grid-count {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  // 핀치로 열 수가 바뀌는 앨범 바둑판
+  &__album-grid {
+    width: 100%;
+    display: grid;
+    gap: 14px;
+  }
+
+  &__album {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 12px;
+    border-radius: $radius-md;
+
+    &--pink {
+      background: $pink-100;
+    }
+
+    &--sky {
+      background: $sky-100;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+    }
+  }
+
+  &__album-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+  }
+
+  &__album-name {
+    font-family: $font-display;
+    font-size: 14px;
+    color: $text-primary;
+  }
+
+  &__album-count {
+    font-size: 11px;
+    color: $text-secondary;
+  }
+
+  
+  
+  
+  
+  
+}

@@ -1,0 +1,518 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.gallery-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-md;
+    padding: 4px $pad-screen 0;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__greeting {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  &__hello {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.3;
+    color: $text-primary;
+  }
+
+  &__sub {
+    font-size: 13px;
+    line-height: 1.4;
+    color: $text-secondary;
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__bell {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 21px;
+    color: $pink-600;
+    flex-shrink: 0;
+  }
+
+  &__search {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 16px;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    color: $text-muted;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__search-clear {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $border;
+    border-radius: 10px;
+    color: $surface;
+    flex-shrink: 0;
+  }
+
+  &__stats {
+    width: 100%;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    background: $surface-soft;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+  }
+
+  &__stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__stat-value {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: normal;
+
+    &--pink {
+      color: $pink-600;
+    }
+
+    &--sky {
+      color: $sky-600;
+    }
+
+    &--yellow {
+      color: $yellow-600;
+    }
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: $text-secondary;
+  }
+
+  &__stat-divider {
+    width: 1px;
+    height: 32px;
+    background: $border;
+    flex-shrink: 0;
+  }
+
+  // 날짜 줄에 들어가는 즐겨찾기 토글 (손잡이가 하트)
+  &__fav-toggle {
+    width: 40px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    padding: 0 3px;
+    background: $border;
+    border-radius: 12px;
+    flex-shrink: 0;
+    transition: background 0.34s cubic-bezier(0.32, 0.72, 0.28, 1);
+
+    &--on {
+      background: $pink-200;
+    }
+  }
+
+  &__fav-toggle-knob {
+    width: 17px;
+    height: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px #00000024;
+    color: $text-muted;
+    will-change: transform;
+    transition:
+      transform 0.34s cubic-bezier(0.32, 0.72, 0.28, 1),
+      color 0.3s ease;
+  }
+
+  &__fav-toggle--on &__fav-toggle-knob {
+    transform: translateX(17px);
+    color: $pink-600;
+  }
+
+  &__collection {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: $gap-md;
+    padding: 26px $pad-screen 110px;
+    background: $bg-alt;
+    border-radius: 36px 36px 0 0;
+  }
+
+  &__section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__date-header {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--pink {
+      background: $pink-400;
+    }
+
+    &--sky {
+      background: $sky-400;
+    }
+
+    &--yellow {
+      background: $yellow-400;
+    }
+  }
+
+  &__date {
+    flex: 1;
+    font-family: $font-display;
+    font-size: 15px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__count {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  // 바둑판 격자 (핀치로 열 수 조절)
+  &__grid {
+    width: 100%;
+    display: grid;
+    gap: 14px;
+    animation: gallery-grid-in 0.28s ease both;
+  }
+
+  &__cell {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+    min-width: 0;
+
+    // 셀 안에 맞춰 축소만 하고, 원본보다 확대하지 않는다 (톱니 크기 일관성)
+    .stamp-photo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  &__cell-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 14px #b98ba038);
+  }
+
+  &__cell--selected {
+    .gallery-page__cell-img {
+      filter: drop-shadow(0 5px 14px #b98ba038) brightness(0.82);
+    }
+  }
+
+  // 우표가 하나도 없을 때
+  &__empty {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 64px 0 40px;
+  }
+
+  &__empty-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 50%;
+    color: $pink-400;
+  }
+
+  &__empty-title {
+    font-family: $font-display;
+    font-size: 17px;
+    color: $text-primary;
+  }
+
+  &__empty-sub {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  // 즐겨찾기 표시 (하트만)
+  &__cell-favorite {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    color: $pink-600;
+    filter: drop-shadow(0 1px 2px #4b3a4240);
+  }
+
+  // 선택 모드 체크 뱃지
+  &__cell-check {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffffd9;
+    border: 1.5px solid #ffffff;
+    border-radius: 11px;
+    box-shadow: 0 2px 6px #4b3a4226;
+    color: $surface;
+
+    &--on {
+      background: $pink-600;
+      border-color: #ffffff;
+    }
+  }
+
+  // 선택 모드 상단 바
+  &__select-bar {
+    position: fixed;
+    left: 50%;
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    transform: translateX(-50%);
+    z-index: 25;
+    width: 358px;
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px 0 16px;
+    @include liquid-glass(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.9));
+    border-radius: 24px;
+  }
+
+  &__select-cancel {
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__select-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__select-delete {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 8px 14px;
+    background: $pink-600;
+    border-radius: 17px;
+    color: $surface;
+
+    span {
+      font-family: $font-body;
+      font-size: 13px;
+      font-weight: 700;
+      color: $surface;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  // 삭제 확인 다이얼로그
+  &__delete-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__delete-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+  }
+
+  &__delete-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+  }
+
+  &__delete-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: $pink-600;
+  }
+
+  &__delete-title {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__delete-description {
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__delete-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__delete-confirm {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+
+  &__delete-cancel {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+
+  @keyframes gallery-grid-in {
+    from {
+      opacity: 0.35;
+      transform: scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+}

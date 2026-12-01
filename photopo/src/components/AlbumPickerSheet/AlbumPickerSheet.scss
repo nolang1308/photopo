@@ -1,0 +1,162 @@
+@use '@/styles/variables' as *;
+
+.album-picker {
+  // 화면의 3/5 높이로 고정
+  &__panel {
+    height: 60dvh;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__search {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 14px;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13.5px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__search-clear {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $border;
+    border-radius: 10px;
+    color: $surface;
+    flex-shrink: 0;
+  }
+
+  // 남는 공간을 채우고 목록만 스크롤된다
+  &__list {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 12px;
+    background: $surface-soft;
+    border: 1.5px solid transparent;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+
+    &--on {
+      background: $pink-100;
+      border-color: $pink-400;
+    }
+  }
+
+  &__icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+
+    &--pink {
+      background: $pink-100;
+      color: $pink-600;
+    }
+
+    &--sky {
+      background: $sky-100;
+      color: $sky-600;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+      color: $yellow-600;
+    }
+  }
+
+  &__item--on &__icon {
+    background: $surface;
+  }
+
+  &__name {
+    flex: 1;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__check {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 10px;
+    color: $surface;
+    flex-shrink: 0;
+
+    &--on {
+      background: $pink-600;
+      border-color: $pink-600;
+    }
+  }
+
+  &__empty {
+    padding: 22px 0;
+    text-align: center;
+    font-size: 12.5px;
+    color: $text-muted;
+  }
+
+  &__done {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+    flex-shrink: 0;
+  }
+}

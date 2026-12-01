@@ -1,0 +1,20 @@
+# dependencies
+node_modules
+
+# build
+dist
+dist-ssr
+
+# logs
+*.log
+firebase-debug.log
+
+# editor
+.idea
+.vscode
+.DS_Store
+
+# capacitor native builds (프로젝트 방침에 따라 커밋 여부 결정)
+android/app/build
+ios/App/Pods
+ios/App/build

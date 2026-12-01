@@ -1,0 +1,47 @@
+{
+  "name": "photopo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "sync": "npm run build && npx cap sync",
+    "iphone": "npm run build && npx cap sync ios && node scripts/run-ios.mjs",
+    "iphone:pick": "npm run build && npx cap sync ios && npx cap run ios",
+    "android": "npm run build && npx cap sync android && npx cap run android",
+    "iphone:sim": "npm run build && npx cap sync ios && node scripts/run-ios-sim.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/camera-preview": "^8.0.1",
+    "@capacitor-community/media": "^9.1.0",
+    "@capacitor/camera": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/geolocation": "^8.2.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/keyboard": "^8.0.5",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/share": "^8.0.1",
+    "fflate": "^0.8.3",
+    "firebase": "^12.18.0",
+    "lucide-react": "^1.35.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@types/node": "^26.4.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "sass": "^1.77.8",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}

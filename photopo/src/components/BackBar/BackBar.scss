@@ -1,0 +1,21 @@
+@use '@/styles/variables' as *;
+
+.back-bar {
+  width: 100%;
+  padding: 6px $pad-screen;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  &__button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 20px;
+    color: $text-primary;
+  }
+}

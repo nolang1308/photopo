@@ -1,0 +1,120 @@
+@use '@/styles/variables' as *;
+
+.legal-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: $bg;
+  overflow: hidden;
+
+  &__top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__back {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-primary;
+    flex-shrink: 0;
+  }
+
+  &__top-title {
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__top-right {
+    width: 38px;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 12px $pad-screen 40px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__subtitle {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $text-muted;
+  }
+
+  &__section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__section-title {
+    font-family: $font-display;
+    font-size: 15px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__paragraph {
+    width: 100%;
+    white-space: pre-line;
+    font-size: 13px;
+    line-height: 1.85;
+    color: $text-secondary;
+  }
+
+  &__list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  &__item-number {
+    width: 19px;
+    height: 19px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2px;
+    background: $pink-100;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: $pink-600;
+    flex-shrink: 0;
+  }
+
+  &__item-text {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.85;
+    color: $text-secondary;
+  }
+}

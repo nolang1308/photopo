@@ -1,0 +1,24 @@
+@use '@/styles/variables' as *;
+
+.status-bar {
+  width: 100%;
+  // 상태바 높이 + 블러 페이드(16px) + 여유 8px → 콘텐츠가 블러와 겹치지 않는다
+  height: calc(env(safe-area-inset-top, 0px) + 24px);
+  flex-shrink: 0;
+
+  // 상태바 자리를 덮는 고정 블러 레이어.
+  // 아래쪽 16px 구간은 마스크로 서서히 사라져 경계가 부드럽게 흐려진다.
+  &__blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(env(safe-area-inset-top, 0px));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+    z-index: 30;
+    pointer-events: none;
+  }
+}

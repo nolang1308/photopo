@@ -1,0 +1,551 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// 상단 버튼 줄 아래에서 시트가 멈추는 위치
+$sheet-stop: calc(env(safe-area-inset-top, 0px) + 66px);
+
+.album-detail-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &--pink {
+    background: $pink-100;
+  }
+
+  &--sky {
+    background: $sky-100;
+  }
+
+  &--yellow {
+    background: $yellow-100;
+  }
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__top-bar {
+    position: sticky;
+    // 상태바 아래에서 멈춘다
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    z-index: 5;
+    width: 100%;
+    height: 48px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+
+    // 선택 모드에서는 상단에 붙어 따라다닌다 (세 요소가 각각 떠 있다)
+    &--select {
+      height: 58px;
+      justify-content: space-between;
+    }
+  }
+
+  &__round-button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include liquid-glass(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.7));
+    border-radius: 19px;
+    color: $text-primary;
+    flex-shrink: 0;
+  }
+
+  &__top-title {
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 14px;
+    @include liquid-glass(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.7));
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-secondary;
+    flex: 0 0 auto;
+    margin: 0 auto;
+  }
+
+  // 대표 사진은 제자리에 머무르고, 아래 시트가 그 위를 덮는다
+  &__hero {
+    position: sticky;
+    top: $sheet-stop;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    padding: 10px $pad-screen 26px;
+    flex-shrink: 0;
+  }
+
+  // 앨범에 담긴 실제 우표를 그대로 보여준다
+  &__cover {
+    max-width: 300px;
+    max-height: 356px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 20px #b98ba03d);
+  }
+
+  &__hero-text {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  // 위로 올리면 대표 사진을 덮으며 올라와 상단 버튼 아래에서 멈춘다
+  &__content {
+    position: sticky;
+    top: $sheet-stop;
+    z-index: 2;
+    width: 100%;
+    height: calc(100dvh - #{$sheet-stop});
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px $pad-screen 0;
+    background: $bg;
+    border-radius: 36px 36px 0 0;
+    box-shadow: 0 -10px 30px #b98ba024;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  // 시트가 올라오는 동안에는 잠기고, 멈춘 뒤에만 목록이 스크롤된다
+  &__content-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 110px;
+
+    &--on {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  &__actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__total {
+    flex: 1;
+    font-family: $font-display;
+    font-size: 15px;
+    color: $text-primary;
+  }
+
+  &__pill {
+    height: 34px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0 13px;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 17px;
+    color: $text-secondary;
+
+    span {
+      font-family: $font-body;
+      font-size: 12px;
+      font-weight: 600;
+      color: $text-secondary;
+    }
+
+    &--active {
+      background: $pink-600;
+      border-color: $pink-600;
+      color: #ffffff;
+
+      span {
+        color: #ffffff;
+      }
+    }
+  }
+
+  // 실제 담긴 우표 바둑판
+  &__stamp-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  &__cell {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    min-width: 0;
+  }
+
+  &__cell-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 14px #b98ba038);
+  }
+
+  &__empty {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 48px 0 32px;
+  }
+
+  &__empty-title {
+    font-family: $font-display;
+    font-size: 16px;
+    color: $text-primary;
+  }
+
+  &__empty-sub {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+}
+
+// 선택 모드·메뉴·다이얼로그
+.album-detail-page {
+  // 선택 모드 상단: 취소 · 개수 · 빼기를 각각 독립된 칩으로
+  &__select-cancel {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    @include liquid-glass(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.7));
+    border-radius: 19px;
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+
+  &__select-count {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    @include liquid-glass(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.7));
+    border-radius: 19px;
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__select-remove {
+    height: 38px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 0 17px;
+    @include liquid-glass(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.7));
+    border-radius: 19px;
+    color: #e5484d;
+    transition: opacity 0.2s ease;
+
+    span {
+      font-family: $font-body;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e5484d;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  &__hero-empty {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff8a;
+    border-radius: $radius-lg;
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__cell {
+    position: relative;
+  }
+
+  &__cell--selected &__cell-img {
+    filter: drop-shadow(0 5px 14px #b98ba038) brightness(0.82);
+  }
+
+  &__cell-check {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffffd9;
+    border: 1.5px solid #ffffff;
+    border-radius: 11px;
+    box-shadow: 0 2px 6px #4b3a4226;
+    color: $surface;
+
+    &--on {
+      background: $pink-600;
+    }
+  }
+
+  &__pill:disabled {
+    opacity: 0.45;
+  }
+
+  &__missing {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: $text-secondary;
+
+    button {
+      padding: 10px 18px;
+      background: $pink-600;
+      border-radius: 20px;
+      font-family: $font-body;
+      font-size: 13px;
+      font-weight: 700;
+      color: $surface;
+    }
+  }
+
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: $pink-600;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-confirm {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+
+  &__dialog-cancel {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+}
+
+.album-menu {
+  &__panel {
+    gap: 18px;
+    padding-bottom: 40px;
+  }
+
+  &__list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__item {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 14px;
+    background: $surface-soft;
+    border-radius: $radius-md;
+  }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border-radius: 12px;
+    color: $text-secondary;
+    flex-shrink: 0;
+
+    &--pink {
+      color: $pink-600;
+    }
+
+    &--danger {
+      color: #e5484d;
+    }
+  }
+
+  &__label {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__item--danger &__label {
+    color: #e5484d;
+  }
+}
+
+// 우표 담기 버튼
+.album-detail-page {
+  &__pill--add {
+    background: $pink-100;
+    border-color: $pink-200;
+    color: $pink-600;
+
+    span {
+      color: $pink-600;
+    }
+  }
+
+  &__empty-button {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 11px 18px;
+    background: $pink-600;
+    border-radius: 22px;
+    box-shadow: 0 6px 16px #f4749b3d;
+    color: $surface;
+
+    span {
+      font-family: $font-body;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: $surface;
+    }
+  }
+}

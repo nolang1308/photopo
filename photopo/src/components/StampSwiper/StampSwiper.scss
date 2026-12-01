@@ -1,0 +1,139 @@
+@use '@/styles/variables' as *;
+
+// 우표를 좌우로 넘겨보는 전체 화면 뷰어
+.stamp-swiper {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  animation: stamp-swiper-in 0.26s ease both;
+
+  &__dim {
+    position: absolute;
+    inset: 0;
+    background: #2c1f25e0;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  &__close {
+    position: absolute;
+    right: $pad-screen;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    z-index: 3;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff26;
+    border: 1px solid #ffffff45;
+    border-radius: 19px;
+    color: #ffffff;
+  }
+
+  &__counter {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(env(safe-area-inset-top, 0px) + 24px);
+    z-index: 2;
+    // 가로 전체를 덮고 있어 닫기 버튼의 탭을 가로채면 안 된다
+    pointer-events: none;
+    text-align: center;
+    font-family: $font-body;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffffd1;
+  }
+
+  // 한 장씩 딱 맞게 넘어간다
+  &__track {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 72px) 28px 24px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  &__image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 34px #00000059);
+  }
+
+  &__bottom {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    padding: 0 $pad-screen calc(env(safe-area-inset-bottom, 0px) + 26px);
+  }
+
+  &__dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    background: #ffffff59;
+    border-radius: 3px;
+    transition:
+      width 0.24s ease,
+      background 0.24s ease;
+
+    &--on {
+      width: 18px;
+      background: #ffffff;
+    }
+  }
+
+  &__detail {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    background: #ffffff26;
+    border: 1px solid #ffffff45;
+    border-radius: 21px;
+    font-family: $font-body;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+@keyframes stamp-swiper-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

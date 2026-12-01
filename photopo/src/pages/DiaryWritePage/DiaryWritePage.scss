@@ -1,0 +1,503 @@
+@use '@/styles/variables' as *;
+
+.diary-write-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: $bg;
+  overflow: hidden;
+
+  &__top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__cancel {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__page-title {
+    font-family: $font-display;
+    font-size: 19px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__save {
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+
+  &__content {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 $pad-screen 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__selected {
+    width: 100%;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+    background: linear-gradient(155deg, $sky-100 0%, $pink-100 100%);
+    border-radius: $radius-md;
+    flex-shrink: 0;
+
+    .stamp-photo {
+      filter: drop-shadow(0 4px 12px #b98ba038);
+    }
+  }
+
+  &__stamp-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+  }
+
+  &__stamp-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__stamp-place {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: $text-secondary;
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      color: $text-secondary;
+    }
+  }
+
+  &__swap {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 7px 12px;
+    background: $surface;
+    border-radius: 15px;
+    color: $pink-600;
+
+    span {
+      font-family: $font-body;
+      font-size: 11px;
+      font-weight: 700;
+      color: $pink-600;
+    }
+  }
+
+  &__section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+
+  &__section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__mood-row {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  &__mood {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__mood-circle {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 25px;
+    color: $text-muted;
+  }
+
+  &__mood--active &__mood-circle {
+    background: $pink-400;
+    border-color: $pink-400;
+    color: $surface;
+  }
+
+  &__mood-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+
+  &__mood--active &__mood-label {
+    color: $pink-600;
+  }
+
+  &__weather-row {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  &__weather {
+    flex: 1;
+    height: 38px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-muted;
+
+    span {
+      font-family: $font-body;
+      font-size: 11px;
+      font-weight: 700;
+      color: $text-secondary;
+    }
+
+    &--active {
+      background: $yellow-100;
+      border-color: $yellow-400;
+      color: $yellow-600;
+
+      span {
+        color: $yellow-600;
+      }
+    }
+  }
+
+  &__title-field {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    outline: none;
+    font-family: $font-body;
+    font-size: 15px;
+    font-weight: 700;
+    color: $text-primary;
+    flex-shrink: 0;
+
+    &::placeholder {
+      color: $text-muted;
+      font-weight: 500;
+    }
+  }
+
+  &__body-field {
+    width: 100%;
+    height: 206px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+  }
+
+  &__body-input {
+    width: 100%;
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13px;
+    line-height: 1.75;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__counter {
+    width: 100%;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__toolbar {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  &__tool {
+    flex: 1;
+    height: 44px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border: 1.5px solid $border;
+    border-radius: 22px;
+    color: $pink-600;
+
+    span {
+      font-family: $font-body;
+      font-size: 11px;
+      font-weight: 700;
+      color: $text-secondary;
+    }
+  }
+
+  &__stamp {
+    width: 92px;
+    max-height: 112px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__extra-img {
+    width: 58px;
+    max-height: 70px;
+    object-fit: contain;
+  }
+
+  &__no-stamp {
+    width: 92px;
+    height: 112px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border: 1.5px dashed $border;
+    border-radius: $radius-sm;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  // 덧붙인 우표들
+  &__extras {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__extra {
+    position: relative;
+    display: block;
+  }
+
+  &__extra-remove {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $text-primary;
+    border: 1.5px solid $surface;
+    border-radius: 10px;
+    color: $surface;
+  }
+
+  // 태그 · 장소 입력
+  &__field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+  }
+
+  &__field-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13.5px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__tag-list {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__tag {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 5px 9px;
+    background: $pink-100;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+
+  &__tool--on {
+    background: $pink-100;
+    border-color: $pink-200;
+    color: $pink-600;
+  }
+
+  &__save:disabled {
+    opacity: 0.4;
+  }
+
+  // 적어둔 일기를 두고 나갈 때 확인
+  &__dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__dialog-dim {
+    position: absolute;
+    inset: 0;
+    background: #4b3a428a;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  &__dialog-panel {
+    position: relative;
+    width: 306px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    padding: 26px 22px 20px;
+    background: $surface;
+    border-radius: $radius-lg;
+    box-shadow: 0 16px 40px #4b3a4238;
+    animation: diary-dialog-in 0.26s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  &__dialog-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-100;
+    border-radius: 50%;
+    color: #e5484d;
+  }
+
+  &__dialog-title {
+    font-family: $font-display;
+    font-size: 20px;
+    color: $text-primary;
+  }
+
+  &__dialog-desc {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    color: $text-secondary;
+  }
+
+  &__dialog-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 6px;
+  }
+
+  &__dialog-keep {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $pink-600;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: $surface;
+  }
+
+  &__dialog-leave {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: $radius-md;
+    font-family: $font-body;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #e5484d;
+  }
+}
+
+@keyframes diary-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

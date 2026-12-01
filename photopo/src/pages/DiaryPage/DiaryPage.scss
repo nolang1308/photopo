@@ -1,0 +1,477 @@
+@use '@/styles/variables' as *;
+
+.diary-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 $pad-screen;
+    flex-shrink: 0;
+  }
+
+  &__header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: normal;
+    color: $text-primary;
+  }
+
+  &__sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__round-button {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 19px;
+    color: $text-secondary;
+    transition:
+      background 0.22s ease,
+      border-color 0.22s ease,
+      color 0.22s ease;
+
+    &--on {
+      background: $pink-100;
+      border-color: $pink-200;
+      color: $pink-600;
+    }
+  }
+
+  // 검색창·달력이 스르륵 펼쳐지고 접히는 영역
+  &__collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    // 닫혀 있을 때는 위아래 간격(16px)까지 함께 없앤다
+    margin-bottom: -16px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      grid-template-rows 0.32s cubic-bezier(0.32, 0.72, 0.28, 1),
+      margin-bottom 0.32s cubic-bezier(0.32, 0.72, 0.28, 1),
+      opacity 0.24s ease,
+      transform 0.32s cubic-bezier(0.32, 0.72, 0.28, 1);
+
+    &--open {
+      grid-template-rows: 1fr;
+      margin-bottom: 0;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &__collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__search-field {
+    width: 100%;
+    height: 46px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 14px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: $font-body;
+    font-size: 13.5px;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &__search-clear {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $border;
+    border-radius: 10px;
+    color: $surface;
+    flex-shrink: 0;
+  }
+
+  // 달력으로 날짜 고르기
+  &__calendar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+  }
+
+  &__calendar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__calendar-arrow {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border-radius: 14px;
+    color: $text-secondary;
+  }
+
+  &__calendar-title {
+    font-family: $font-display;
+    font-size: 14px;
+    color: $text-primary;
+  }
+
+  &__calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: $text-muted;
+  }
+
+  &__calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  &__calendar-day {
+    position: relative;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-muted;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    // 일기를 쓴 날은 연한 초록으로 칠한다
+    &--has {
+      background: #e4f4e6;
+      color: $text-primary;
+    }
+
+    // 오늘은 테두리로 표시한다
+    &--today {
+      border: 1.5px solid $pink-400;
+      color: $pink-600;
+    }
+
+    &--on {
+      background: $pink-600;
+      border-color: $pink-600;
+      color: #ffffff;
+    }
+  }
+
+  &__calendar-legend {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding-top: 2px;
+  }
+
+  &__legend {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__legend-dot {
+    width: 10px;
+    height: 10px;
+    background: #e4f4e6;
+    border-radius: 5px;
+  }
+
+  &__legend-today {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid $pink-400;
+    border-radius: 5px;
+  }
+
+  &__card-stamp {
+    width: 66px;
+    max-height: 80px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__card-noimage {
+    width: 66px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface-soft;
+    border: 1.5px dashed $border;
+    border-radius: $radius-sm;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__empty {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 40px 0 24px;
+  }
+
+  &__empty-icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 4px;
+    background: $pink-100;
+    border-radius: 31px;
+    color: $pink-600;
+  }
+
+  &__empty-title {
+    font-family: $font-display;
+    font-size: 16px;
+    color: $text-primary;
+  }
+
+  &__empty-sub {
+    font-size: 12px;
+    color: $text-secondary;
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 $pad-screen 110px;
+  }
+
+  &__write-cta {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    background: linear-gradient(155deg, $pink-100 0%, $yellow-100 100%);
+    border-radius: $radius-lg;
+  }
+
+  &__cta-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+
+  &__cta-line1 {
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__cta-line2 {
+    font-size: 11px;
+    color: $text-secondary;
+  }
+
+  &__cta-button {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, $pink-400 0%, $pink-600 100%);
+    border-radius: 23px;
+    box-shadow: 0 5px 14px #f4749b4d;
+    color: $surface;
+    flex-shrink: 0;
+  }
+
+  &__month-chips {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  &__month-chip {
+    flex: 1;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: 17px;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 700;
+    color: $text-secondary;
+
+    &--active {
+      background: $pink-400;
+      border-color: $pink-400;
+      color: $surface;
+    }
+  }
+
+  &__list-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__card {
+    width: 100%;
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    background: $surface;
+    border: 1.5px solid $border;
+    border-radius: $radius-md;
+
+    .stamp-photo {
+      filter: drop-shadow(0 3px 9px #b98ba033);
+    }
+  }
+
+  &__card-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+
+  &__card-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__card-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__mood {
+    padding: 4px 9px;
+    border-radius: 11px;
+    font-size: 10px;
+    font-weight: 700;
+
+    &--pink {
+      background: $pink-100;
+      color: $pink-600;
+    }
+
+    &--sky {
+      background: $sky-100;
+      color: $sky-600;
+    }
+
+    &--yellow {
+      background: $yellow-100;
+      color: $yellow-600;
+    }
+  }
+
+  &__card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__card-body {
+    font-size: 11px;
+    line-height: 1.55;
+    color: $text-secondary;
+  }
+
+  &__more {
+    width: 100%;
+    text-align: center;
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 700;
+    color: $pink-600;
+  }
+}

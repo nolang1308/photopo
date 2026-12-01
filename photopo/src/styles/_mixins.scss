@@ -1,0 +1,34 @@
+@use 'variables' as *;
+
+// iOS 노치/홈바 대응
+@mixin safe-area-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+@mixin safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+// 플렉스 센터 정렬
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 터치 하이라이트 제거 (앱 느낌)
+@mixin no-tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+// 리퀴드 글래스: 반투명 배경 + 블러/채도 + 유리 하이라이트
+@mixin liquid-glass($bg: rgba(255, 255, 255, 0.16), $border: rgba(255, 255, 255, 0.32)) {
+  background: $bg;
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid $border;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(0, 0, 0, 0.18);
+}

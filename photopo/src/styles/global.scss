@@ -1,0 +1,96 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'bottom-sheet';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+// 키보드 뒤로 비치는 영역도 앱 배경과 같은 색으로
+html {
+  background: $bg;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background: $bg;
+  overscroll-behavior: none;
+  // iOS에서 길게 눌렀을 때 시스템 콜아웃(공유·복사 등) 방지
+  -webkit-touch-callout: none;
+  @include no-tap-highlight;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  @include no-tap-highlight;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+  // 길게 누르기 메뉴·드래그·선택 방지
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+// 입력창에서는 텍스트 선택·커서 이동이 가능해야 한다
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+// 네이티브 카메라 프리뷰(웹뷰 뒤 레이어)가 비쳐 보이도록
+// 촬영 화면에서만 문서 전체를 투명하게 만든다
+html.camera-native-active,
+html.camera-native-active body,
+html.camera-native-active #root {
+  background: transparent !important;
+}
+
+// 앱 어디에서도 웹뷰 스크롤바가 보이지 않게 한다
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+// 키보드가 올라올 때 웹뷰가 화면 전체를 끌어올리지 못하게 한다
+html,
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+// 키보드가 올라와 있는 동안에는 화면이 스크롤되지 않는다
+html.keyboard-open #root {
+  touch-action: none;
+}

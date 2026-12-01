@@ -1,0 +1,163 @@
+@use '@/styles/variables' as *;
+
+.category-manager {
+  &__panel {
+    gap: 16px;
+    padding-bottom: 34px;
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__list {
+    width: 100%;
+    max-height: 46dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  &__row {
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px 10px 16px;
+    background: $surface-soft;
+    border-radius: $radius-md;
+
+    &--warn {
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+      background: $pink-100;
+      padding: 14px 16px;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__meta {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $surface;
+    border-radius: 12px;
+    color: $text-secondary;
+    flex-shrink: 0;
+
+    &--danger {
+      color: #e5484d;
+    }
+
+    &--ok {
+      background: $pink-600;
+      color: $surface;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    background: $surface;
+    border: 1.5px solid $pink-400;
+    border-radius: 14px;
+    outline: none;
+    font-family: $font-body;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+
+    &::placeholder {
+      font-weight: 500;
+      color: $text-muted;
+    }
+  }
+
+  &__warn-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__warn-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__warn-cancel,
+  &__warn-confirm {
+    flex: 1;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    font-family: $font-body;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  &__warn-cancel {
+    background: $surface;
+    color: $text-secondary;
+  }
+
+  &__warn-confirm {
+    background: #e5484d;
+    color: $surface;
+  }
+
+  &__add {
+    width: 100%;
+    height: 52px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    align-items: center;
+    border: 1.5px dashed $pink-200;
+    border-radius: $radius-md;
+    color: $pink-600;
+
+    span {
+      font-family: $font-body;
+      font-size: 14px;
+      font-weight: 700;
+      color: $pink-600;
+    }
+  }
+}

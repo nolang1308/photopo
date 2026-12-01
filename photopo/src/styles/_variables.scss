@@ -1,0 +1,80 @@
+// ============================================
+// Photopo 디자인 토큰 (Pencil 확정값)
+// ============================================
+
+// Background & Surface
+$bg: #fff9f6;
+$bg-alt: #fdf0f4;
+$surface: #ffffff;
+$surface-soft: #fff5f8;
+$border: #f5e3ea;
+
+// Text
+$text-primary: #4b3a42;
+$text-secondary: #8e7b84;
+$text-muted: #bfaeb6;
+
+// Pink
+$pink-100: #ffe7ee;
+$pink-200: #ffd3e0;
+$pink-400: #ffa9c4;
+$pink-600: #f4749b;
+
+// Sky
+$sky-100: #e4f4fc;
+$sky-200: #cbeaf8;
+$sky-400: #92d4ee;
+$sky-600: #57b4da;
+
+// Yellow
+$yellow-100: #fff6dc;
+$yellow-200: #ffedbe;
+$yellow-400: #ffdd8a;
+$yellow-600: #e6af3f;
+
+// Typography
+$font-display: 'Jua', sans-serif;
+$font-body: 'Gothic A1', sans-serif;
+
+// Radius
+$radius-sm: 12px;
+$radius-md: 20px;
+$radius-lg: 28px;
+
+// Spacing
+$pad-screen: 20px;
+$gap-sm: 12px;
+$gap-md: 20px;
+$gap-lg: 32px;
+
+// Shadows
+$shadow-stamp: 0 5px 14px #b98ba038;
+$shadow-cta: 0 8px 20px #f4749b4d;
+$shadow-tabbar: 0 10px 26px #e7b9cb5c;
+
+// Layout
+$status-bar-height: 62px;
+
+// ============================================
+// Legacy 토큰 (초기 카메라/사진첩 페이지용 - 추후 교체)
+// ============================================
+$color-primary: #1a1a1a;
+$color-accent: #e8503a;
+$color-bg: #ffffff;
+$color-surface: #f5f5f2;
+$color-text: #1a1a1a;
+$color-text-sub: #8a8a86;
+$color-border: #e2e2de;
+
+$font-family-base: $font-body;
+$font-size-base: 16px;
+$font-size-sm: 13px;
+$font-size-lg: 20px;
+
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+
+$bottom-nav-height: 64px;

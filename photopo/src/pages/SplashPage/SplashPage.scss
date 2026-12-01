@@ -1,0 +1,143 @@
+@use '@/styles/variables' as *;
+
+.splash-page {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+  overflow: hidden;
+
+  &__blob {
+    position: absolute;
+    border-radius: 50%;
+
+    &--pink {
+      left: -90px;
+      top: -40px;
+      width: 300px;
+      height: 300px;
+      background: $pink-100;
+    }
+
+    &--sky {
+      right: -70px;
+      top: 120px;
+      width: 220px;
+      height: 220px;
+      background: $sky-100;
+    }
+
+    &--yellow {
+      left: -60px;
+      top: 640px;
+      width: 260px;
+      height: 260px;
+      background: $yellow-100;
+    }
+  }
+
+  &__body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $gap-lg;
+    justify-content: center;
+    align-items: center;
+    padding: $pad-screen;
+  }
+
+  // 앱 아이콘과 같은 브랜드 우표 (Pencil 기준 277 · 반시계 5.64도)
+  &__stamp {
+    width: 277px;
+    height: 277px;
+    object-fit: contain;
+    transform: rotate(-5.64deg);
+    filter: drop-shadow(0 10px 26px #b98ba033);
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 46px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: $text-primary;
+  }
+
+  &__tagline {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    padding-bottom: 54px;
+  }
+
+  &__dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  // 차례로 통통 튀며 열리는 중임을 알린다
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: splash-bounce 1.1s cubic-bezier(0.3, 0.1, 0.3, 1) infinite;
+
+    &--pink {
+      background: $pink-400;
+    }
+
+    &--sky {
+      background: $sky-400;
+      animation-delay: 0.16s;
+    }
+
+    &--yellow {
+      background: $yellow-400;
+      animation-delay: 0.32s;
+    }
+  }
+
+  &__loading {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+}
+
+@keyframes splash-bounce {
+  0%,
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+
+  22% {
+    transform: translateY(-9px);
+  }
+
+  42% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
